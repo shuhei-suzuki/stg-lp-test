@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ULSSAS LP 分析 確認用 オプトアウト（STG）</title>
+<!--
+  #3349 の確認用のオプトアウトのページ。共通の読み込み役（u1.js）の optout の設定と、完了ページのタグ（c4.js）は
+  GTM のコンテナから入れる（LP の計測のタグはこのページでは動かさない。GTM の例外のトリガーで外す）。
+  ボタンの形は doc/guides/lp-analytics-setup-guide.md §6.2 の雛形のまま（MA のタグは使わない）。
+-->
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T2H3HFHH');</script>
+<!-- End Google Tag Manager -->
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0 auto; padding: 48px 16px; max-width: 720px; color: #222; line-height: 1.7; }
+  button { padding: 12px 24px; font-size: 16px; }
+  .note { font-size: 13px; color: #666; }
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T2H3HFHH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<h1>計測の拒否（確認用）</h1>
+<p>このブラウザでの LP 分析の計測を止めます。</p>
+<button type="button" onclick="utOptOut()">計測を拒否する</button>
+<p id="ut-optout-result" role="status"></p>
+<script>
+  function utOptOut() {
+    var done = false;
+    if (window.__utlpc && typeof window.__utlpc.optOut === "function") { window.__utlpc.optOut(); done = true; }
+    if (window.__ut && typeof window.__ut.optOut === "function") { window.__ut.optOut(); done = true; }
+    document.getElementById("ut-optout-result").textContent = done
+      ? "このブラウザでの計測を止めました。"
+      : "読み込み中です。少し待ってから、もう一度押してください。";
+  }
+</script>
+<p class="note"><a href="/">確認用の LP に戻る</a></p>
+</body>
+</html>

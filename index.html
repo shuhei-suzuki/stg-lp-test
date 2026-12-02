@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ULSSAS LP 分析 確認用 LP（STG）</title>
+<!--
+  #3349 の実機・性能・GTM の確認に使う STG の確認用 LP。ulssas.ai 以外の別のドメイン stg-lp-test.nourish.llc で、GitHub Pages から静的に配る。
+  計測タグは GTM のコンテナから入れる（このページに直接書かない。AC-22 の «GTM で前の版に戻せる» を確かめるため）。
+  GTM-T2H3HFHH は利用者の STG 用の GTM のコンテナに置き換える。秘密・個人情報は含まない。
+-->
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T2H3HFHH');</script>
+<!-- End Google Tag Manager -->
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; color: #222; line-height: 1.7; }
+  header, section, footer { padding: 48px 16px; max-width: 720px; margin: 0 auto; }
+  section { min-height: 80vh; border-bottom: 1px solid #ddd; }
+  h1, h2 { line-height: 1.3; }
+  .cta { display: inline-block; padding: 14px 28px; background: #1f6feb; color: #fff; border-radius: 6px; text-decoration: none; }
+  fieldset { border: 1px solid #ccc; border-radius: 6px; padding: 16px; }
+  label { display: block; margin: 6px 0; }
+  .note { font-size: 13px; color: #666; }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T2H3HFHH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header>
+  <p class="note">これは ULSSAS の LP 分析の確認用のページです（STG）。商品の販売はしていません。</p>
+</header>
+
+<section data-ut-section="hero">
+  <h1>確認用の LP</h1>
+  <p>スクロール・セクションの表示・クリック・アンケート・«購入» ボタンの計測を確かめるためのページです。</p>
+  <p><a class="cta" href="/thanks.html" data-ut-route="buy">購入する</a></p>
+</section>
+
+<section data-ut-section="features">
+  <h2>特長</h2>
+  <p>このセクションは、表示された時間とスクロールの到達を確かめるために置いています。</p>
+  <p><a href="#faq" data-ut-route="faq">よくある質問へ</a></p>
+</section>
+
+<section data-ut-section="survey">
+  <h2>アンケート</h2>
+  <fieldset data-ut-question="q-age">
+    <legend>年代を教えてください</legend>
+    <label><input type="radio" name="age" data-ut-choice="20s"> 20代</label>
+    <label><input type="radio" name="age" data-ut-choice="30s"> 30代</label>
+    <label><input type="radio" name="age" data-ut-choice="40s"> 40代以上</label>
+  </fieldset>
+  <fieldset data-ut-question="q-interest">
+    <legend>興味のあるもの（複数選べます）</legend>
+    <label><input type="checkbox" name="interest" data-ut-choice="price"> 料金</label>
+    <label><input type="checkbox" name="interest" data-ut-choice="support"> サポート</label>
+    <label><input type="checkbox" name="interest" data-ut-choice="design"> デザイン</label>
+  </fieldset>
+</section>
+
+<section data-ut-section="faq" id="faq">
+  <h2>よくある質問</h2>
+  <p>確認用のページなので、問い合わせは受け付けていません。</p>
+  <p><a class="cta" href="/thanks.html" data-ut-route="buy">購入する</a></p>
+</section>
+
+<footer>
+  <p class="note"><a href="/optout.html">計測の拒否（オプトアウト）</a></p>
+</footer>
+</body>
+</html>
